@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.vscode/
+
+*.log
+astro-preview*.err.log
+astro-preview*.log
+
+.DS_Store
+Thumbs.db

@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+}
+
+.course-frame {
+  background:
+    radial-gradient(circle at top left, rgba(143, 166, 142, 0.22), transparent 34rem),
+    radial-gradient(circle at 100% 18rem, rgba(240, 216, 210, 0.55), transparent 30rem),
+    #f6f0e3;
+}
+
+.source-text {
+  white-space: pre-wrap;
+}
+
+.quiz-option.is-selected {
+  border-color: #526b51;
+  background: #eef4ec;
+}
+
+.quiz-option.is-selected[data-correct="true"] {
+  border-color: #3f7f53;
+  background: #e7f5e6;
+}
+
+.quiz-option.is-selected[data-correct="false"] {
+  border-color: #b75d4f;
+  background: #f8e6e2;
+}

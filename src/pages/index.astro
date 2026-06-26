@@ -1,0 +1,177 @@
+---
+import "../styles.css";
+import { course, sourceTranscript } from "../data/course";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{course.title}</title>
+  </head>
+  <body class="course-frame text-pine antialiased">
+    <main class="mx-auto min-h-screen max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
+      <nav class="sticky top-3 z-30 mb-6 rounded-lg border border-white/70 bg-cream/90 px-3 py-3 shadow-soft backdrop-blur md:flex md:items-center md:justify-between">
+        <a href="#" class="flex items-center gap-3">
+          <span class="grid h-10 w-10 place-items-center rounded-full bg-moss text-sm font-bold text-white">CN</span>
+          <span>
+            <span class="block font-display text-xl leading-none">{course.title}</span>
+            <span class="block text-xs uppercase tracking-[0.22em] text-moss">Course</span>
+          </span>
+        </a>
+        <div class="mt-3 grid grid-cols-2 gap-2 text-sm md:mt-0 md:flex md:flex-wrap md:justify-end">
+          {course.modules.map((module) => (
+            <a class="rounded-md border border-moss/15 bg-white/55 px-3 py-2 text-center font-semibold text-moss transition hover:bg-white" href={`#${module.id}`}>
+              {module.label}
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      <section class="mb-10 overflow-hidden rounded-lg bg-pine text-cream shadow-soft">
+        <div class="grid min-h-[420px] md:grid-cols-[0.95fr_1.05fr]">
+          <div class="flex flex-col justify-center px-6 py-10 sm:px-10">
+            <p class="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-blush">Course</p>
+            <h1 class="font-display text-5xl leading-tight sm:text-6xl">{course.title}</h1>
+            <p class="mt-6 max-w-xl text-lg leading-8 text-cream/85">Welcome homies</p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href="#module-1" class="rounded-md bg-blush px-5 py-3 text-sm font-bold text-pine shadow-sm transition hover:bg-white">
+                Introduction
+              </a>
+              <a href="#source" class="rounded-md border border-cream/35 px-5 py-3 text-sm font-bold text-cream transition hover:bg-cream hover:text-pine">
+                Source
+              </a>
+            </div>
+          </div>
+          <div class="min-h-[320px] bg-sage/30">
+            <img src="/assets/cote-noire-hero.webp" alt="Cote Noire product display" class="h-full w-full object-cover" />
+          </div>
+        </div>
+      </section>
+
+      <div class="space-y-10">
+        {course.modules.map((module) => (
+          <section id={module.id} class="scroll-mt-28 overflow-hidden rounded-lg border border-moss/10 bg-white/70 shadow-soft">
+            <div class="grid md:grid-cols-[0.9fr_1.1fr]">
+              <div class="flex flex-col justify-center bg-moss px-6 py-10 text-white sm:px-8">
+                <p class="text-xs font-bold uppercase tracking-[0.28em] text-blush">{module.label}</p>
+                <h2 class="mt-4 font-display text-4xl leading-tight sm:text-5xl">{module.title}</h2>
+                <div class="source-text mt-6 space-y-4 text-base leading-8 text-white/88">
+                  {module.heroText.map((line) => <p>{line}</p>)}
+                </div>
+              </div>
+              <div class="min-h-[280px]">
+                <img src={module.heroImage} alt={module.title} class="h-full w-full object-cover" loading="lazy" />
+              </div>
+            </div>
+
+            {"sections" in module && (
+              <div class="grid gap-5 px-5 py-6 sm:px-8 md:grid-cols-3">
+                {module.sections.map((section) => (
+                  <article class="rounded-lg border border-moss/10 bg-cream/80 p-5">
+                    <h3 class="font-display text-2xl">{section.heading}</h3>
+                    <div class="source-text mt-4 space-y-4 text-sm leading-7 text-pine/80">
+                      {section.body.map((paragraph) => <p>{paragraph}</p>)}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+
+            {"ranges" in module && (
+              <div class="space-y-6 px-5 py-6 sm:px-8">
+                {module.ranges.map((range) => (
+                  <article class="rounded-lg border border-moss/10 bg-cream/80 p-5">
+                    <div class="grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
+                      <div>
+                        <h3 class="font-display text-3xl">{range.name}</h3>
+                        <p class="source-text mt-3 text-sm leading-7 text-pine/80">{range.description}</p>
+                        <p class="source-text mt-4 rounded-md bg-white/75 p-4 text-sm font-bold leading-7 text-moss">{range.notes}</p>
+                        <p class="source-text mt-4 text-sm leading-7 text-pine/75">{range.instruction}</p>
+                      </div>
+                      <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                        {range.products.map((product) => (
+                          <div class="rounded-lg border border-moss/10 bg-white p-3 shadow-sm">
+                            <div class="aspect-[4/3] overflow-hidden rounded-md bg-cream">
+                              <img src={product.image} alt={product.name} class="h-full w-full object-contain p-2" loading="lazy" />
+                            </div>
+                            <p class="source-text mt-3 min-h-[3rem] text-sm font-bold leading-6 text-pine">{product.name}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+
+            {"quiz" in module && (
+              <div class="grid gap-5 px-5 py-6 sm:px-8 lg:grid-cols-3">
+                {module.quiz.map((item) => (
+                  <article class="quiz-card rounded-lg border border-moss/10 bg-cream/80 p-5">
+                    <h3 class="font-display text-2xl">{item.heading}</h3>
+                    <p class="source-text mt-4 text-sm leading-7 text-pine/80">{item.prompt}</p>
+                    <div class="mt-5 grid gap-3">
+                      {item.options.map((option) => (
+                        <button class="quiz-option source-text rounded-md border border-moss/20 bg-white px-4 py-4 text-left text-sm font-bold leading-6 text-pine transition hover:border-moss" data-correct={option.correct ? "true" : "false"}>
+                          {option.text}
+                        </button>
+                      ))}
+                    </div>
+                    <p class="quiz-feedback source-text mt-4 hidden rounded-md bg-white/75 p-3 text-sm font-bold text-moss" data-correct-text="Correct. Good job!" data-incorrect-text="Incorrect."></p>
+                  </article>
+                ))}
+              </div>
+            )}
+
+            {"roleplay" in module && (
+              <div class="grid gap-5 px-5 py-6 sm:px-8 lg:grid-cols-[0.85fr_1.15fr]">
+                <article class="rounded-lg border border-moss/10 bg-cream/80 p-5">
+                  <p class="source-text text-sm leading-7 text-pine/80">{module.roleplay.intro}</p>
+                  <p class="source-text mt-4 rounded-md bg-white/75 p-4 text-sm leading-7 text-pine/85">{module.roleplay.howItWorks}</p>
+                  <p class="source-text mt-4 rounded-md bg-moss p-4 text-sm font-bold leading-7 text-white">{module.roleplay.tip}</p>
+                </article>
+                <article class="rounded-lg border border-moss/10 bg-white p-5">
+                  <h3 class="font-display text-3xl">{module.roleplay.scenarioTitle}</h3>
+                  <p class="source-text mt-4 text-sm leading-7 text-pine/80">{module.roleplay.scenario}</p>
+                  <p class="source-text mt-4 rounded-md bg-cream/80 p-4 text-sm leading-7 text-pine/85">{module.roleplay.guide}</p>
+                  <p class="source-text mt-4 text-sm font-bold leading-7 text-moss">{module.roleplay.returnLine}</p>
+                  <p class="source-text mt-4 rounded-md bg-blush/65 p-4 text-sm font-bold leading-7 text-pine">{module.roleplay.finalTip}</p>
+                </article>
+              </div>
+            )}
+          </section>
+        ))}
+      </div>
+
+      <section id="source" class="mt-10 scroll-mt-28 rounded-lg border border-moss/10 bg-white/70 p-5 shadow-soft sm:p-8">
+        <details>
+          <summary class="cursor-pointer font-display text-3xl text-pine">Source transcript</summary>
+          <pre class="source-text mt-5 max-h-[32rem] overflow-auto rounded-lg bg-pine p-5 text-xs leading-6 text-cream">{sourceTranscript}</pre>
+        </details>
+      </section>
+    </main>
+
+    <script>
+      document.querySelectorAll(".quiz-card").forEach((card) => {
+        const buttons = card.querySelectorAll(".quiz-option");
+        const feedback = card.querySelector(".quiz-feedback");
+
+        buttons.forEach((button) => {
+          button.addEventListener("click", () => {
+            buttons.forEach((item) => item.classList.remove("is-selected"));
+            button.classList.add("is-selected");
+
+            if (feedback instanceof HTMLElement) {
+              const isCorrect = button.getAttribute("data-correct") === "true";
+              feedback.textContent = isCorrect
+                ? feedback.getAttribute("data-correct-text")
+                : feedback.getAttribute("data-incorrect-text");
+              feedback.classList.remove("hidden");
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
